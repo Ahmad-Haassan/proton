@@ -1,0 +1,46 @@
+name: Release Proton
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build local AI servers and Windows installer
+        run: npm run dist
+
+      - name: Upload Windows build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: proton-windows-x64
+          path: |
+            dist/Proton-*-win-x64-Setup.exe
+            dist/Proton-*-win-x64.zip
+            dist/latest.yml
+
+      - name: Publish to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $files = Get-ChildItem dist\Proton-*-win-x64-Setup.exe, dist\Proton-*-win-x64.zip, dist\latest.yml
+          gh release create $tag $files.FullName --title "Proton $tag" --generate-notes --clobber

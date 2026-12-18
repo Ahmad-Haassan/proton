@@ -400,7 +400,7 @@ class LocalVision {
         if (this.here && last && repeats(last, steps))
           return this.answer(
             text,
-            "Opensky did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.",
+            "Proton did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.",
           );
         last = steps;
         let checked;
@@ -412,7 +412,7 @@ class LocalVision {
           if (rejected) throw e;
           rejected = true;
           retry =
-            "Opensky rejected those steps before running them: " +
+            "Proton rejected those steps before running them: " +
             e.message +
             ". Nothing changed on screen. Reply again for the same request and follow the schema exactly.";
           continue;

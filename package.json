@@ -1,6 +1,6 @@
 {
-  "name": "opensky",
-  "productName": "Opensky",
+  "name": "proton",
+  "productName": "proton",
   "version": "0.8.0",
   "private": true,
   "description": "Control your desktop by voice or text",
@@ -81,7 +81,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Opensky listens while voice control is active."
+        "NSMicrophoneUsageDescription": "Proton listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -143,7 +143,7 @@
         "tar.gz"
       ],
       "category": "Utility",
-      "executableName": "opensky",
+      "executableName": "proton",
       "files": [
         "app/**",
         "assets/**",
@@ -156,7 +156,7 @@
         "assets/icon.png"
       ]
     },
-    "artifactName": "Opensky-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Proton-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -168,7 +168,7 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Opensky-${version}-win-${arch}-Setup.exe"
+      "artifactName": "Proton-${version}-win-${arch}-Setup.exe"
     }
   },
   "devDependencies": {

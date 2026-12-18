@@ -159,7 +159,7 @@ class Updates {
       if (!update) {
         if (manual)
           await this.confirm(
-            this.tr("Opensky is up to date"),
+            this.tr("Proton is up to date"),
             this.tr(
               "You’re running {version}. No newer compatible download is available.",
               { version: this.current },
@@ -167,7 +167,7 @@ class Updates {
           );
         return;
       }
-      const available = this.tr("Opensky {version} is available", {
+      const available = this.tr("Proton {version} is available", {
         version: update.version,
       });
       if (!manual) {
@@ -213,12 +213,12 @@ class Updates {
         return await this.confirm(
           this.tr("Update downloaded"),
           this.tr(
-            "Stop what Opensky is doing, then check for updates again to restart.",
+            "Stop what Proton is doing, then check for updates again to restart.",
           ),
         );
       if (
         await this.confirm(
-          this.tr("Opensky {version} is ready", { version: update.version }),
+          this.tr("Proton {version} is ready", { version: update.version }),
           this.tr("It restarts in a few seconds and keeps your settings."),
           "Restart",
         )
@@ -263,7 +263,7 @@ class Updates {
         if (typeof percent !== "number" || !Number.isFinite(percent)) return;
         const clamped = Math.max(0, Math.min(100, Math.round(percent)));
         this.progress(
-          this.tr("Getting Opensky {version}", { version: this.getting }),
+          this.tr("Getting Proton {version}", { version: this.getting }),
           clamped,
         );
       });
@@ -286,7 +286,7 @@ class Updates {
     verifyManifest(check.updateInfo, update);
     this.getting = update.version;
     this.progress(
-      this.tr("Getting Opensky {version}", { version: update.version }),
+      this.tr("Getting Proton {version}", { version: update.version }),
       0,
     );
     await engine.downloadUpdate();

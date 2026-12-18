@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proton — Control your desktop by voice or text</title>
+    <meta
+      name="description"
+      content="Download Proton. Built-in local AI and voice control with zero coding or Ollama setup. Switch to any API key anytime in Settings."
+    />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --surface: #131823;
+        --surface-2: #192030;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f3f6fc;
+        --muted: #9aa7bd;
+        --accent: #5b8cff;
+        --accent-hover: #739dff;
+        --ok: #3cd070;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        background:
+          radial-gradient(900px 500px at 50% -120px, rgba(91, 140, 255, 0.2), transparent 70%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 32px 24px 72px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: -0.02em;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .pill b {
+        color: var(--ok);
+        font-weight: 600;
+      }
+
+      .hero {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 64px;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        margin: 18px 0 18px;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 1.12rem;
+        margin: 0 0 32px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 10px 30px rgba(91, 140, 255, 0.28);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        background: var(--surface-2);
+      }
+
+      .sub-note {
+        margin-top: 14px;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin-bottom: 56px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.08rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .steps {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px;
+      }
+
+      .steps h2 {
+        margin: 0 0 18px;
+        font-size: 1.35rem;
+      }
+
+      .step-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+      }
+
+      .step {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .num {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: rgba(91, 140, 255, 0.16);
+        color: var(--accent-hover);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+        flex: 0 0 auto;
+      }
+
+      .step strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .step span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      footer {
+        margin-top: 56px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      footer code {
+        background: var(--surface);
+        padding: 2px 6px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <img src="icon.png" alt="Proton icon" />
+          <span>Proton</span>
+        </div>
+        <div class="pill"><span>●</span> <b>v0.8.0</b> Windows 10 / 11</div>
+      </header>
+
+      <section class="hero">
+        <div class="pill">Built-in Local AI · No Ollama or Coding Needed</div>
+        <h1>Control your desktop by voice or text.</h1>
+        <p>
+          Download Proton, open it, and start using it right away. Everything runs with built-in
+          local AI and voice — or switch to your own API key anytime in Settings.
+        </p>
+
+        <div class="actions">
+          <a id="download-exe" class="btn btn-primary" href="#" download>
+            Download for Windows (.exe)
+          </a>
+          <a id="download-zip" class="btn btn-secondary" href="#" download>
+            Portable (.zip)
+          </a>
+        </div>
+        <div id="release-note" class="sub-note">
+          Windows 64-bit · Includes built-in local AI engine (8 GB RAM &amp; 3 GB free space for local model)
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h3>Zero Technical Setup</h3>
+          <p>
+            No Node.js, no Python, and no terminal commands. Just run the installer and open Proton.
+          </p>
+        </div>
+        <div class="card">
+          <h3>No Ollama Required</h3>
+          <p>
+            Proton bundles its own private local engine and voice recognition. Choose the built-in
+            model during setup and it downloads automatically once.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Switch Anytime in Settings</h3>
+          <p>
+            Prefer cloud speed? Switch between the built-in local AI, ChatGPT, Gemini, OpenAI,
+            Anthropic, or OpenRouter in Settings.
+          </p>
+        </div>
+      </section>
+
+      <section class="steps">
+        <h2>Get started in 3 steps</h2>
+        <div class="step-list">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <strong>Download &amp; Install</strong>
+              <span>Run <code>Proton-0.8.0-win-x64-Setup.exe</code> (click “More info → Run anyway” if SmartScreen asks).</span>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <strong>Pick Built-in Local AI</strong>
+              <span>Choose the on-device model in the welcome screen — no Ollama or API key required.</span>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <strong>Talk or Type</strong>
+              <span>Ask Proton to answer questions, click buttons, or help across your apps.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Proton Desktop · MIT Licensed · Update <code>GITHUB_REPO</code> in <code>index.html</code> to point to your release.</p>
+      </footer>
+    </div>
+
+    <script>
+      // Change this to your GitHub repo (e.g. "yourname/proton") after pushing and creating a release:
+      const GITHUB_REPO = "YOUR_USERNAME/proton";
+      const VERSION = "0.8.0";
+
+      const exeName = `Proton-${VERSION}-win-x64-Setup.exe`;
+      const zipName = `Proton-${VERSION}-win-x64.zip`;
+      const base = `https://github.com/${GITHUB_REPO}/releases/latest/download`;
+
+      document.getElementById("download-exe").href = `${base}/${exeName}`;
+      document.getElementById("download-zip").href = `${base}/${zipName}`;
+    </script>
+  </body>
+</html>
